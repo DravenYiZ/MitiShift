@@ -1,0 +1,98 @@
+run:
+  seed: 42
+  name: dpdllm_booktection_qwen_mitishift
+  artifact_root: results/runs
+  cache_dir: .cache/hf
+  device: cuda
+  max_threads: 16
+dataset:
+  name: booktection
+  source: local_only
+  storage_dir: data/booktection
+sampling:
+  n_suffixes: 3
+  max_new_tokens: 256
+  temperature: 0.2
+  top_p: 0.9
+  prompt_template: '{text}'
+  batch_size: 4
+  paired_rng: true
+target_llm:
+  provider: hf_causal
+  hf:
+    model_name: Qwen/Qwen2.5-7B-Instruct
+    dtype: float16
+    max_context: 2048
+    device_map: auto
+    trust_remote_code: true
+    use_fast_tokenizer: true
+dpdllm:
+  prefix_postscript:
+    enabled: true
+    prefix_ratio: 0.5
+    min_prefix_words: 16
+    min_postscript_words: 16
+    max_prefix_words: 128
+  reference_finetune:
+    enabled: false
+  features:
+    reference_model_name: gpt2
+    cache_dir: .cache/hf
+    device: cuda
+    dtype: float16
+    max_length: 512
+    batch_size: 4
+    include_prompt_context: true
+    include_text_stats: true
+    aggregate: mean_std_min_max
+ground_truth:
+  total: 100
+  seed: 42
+classifier:
+  seed: 42
+  normalize: zscore_gt
+  write_predictions: true
+  hidden_dim: 512
+  prototypical:
+    episodes: 400
+    n_support: 10
+    n_query: 10
+  ib:
+    enabled: true
+    beta: 0.005
+    latent_dim: 128
+  fpr_target: 0.05
+mitishift:
+  enabled: true
+  candidate_view_count: 10
+  selected_view_count: 3
+  fpp_source: known_nontraining_texts
+mitishift_correction:
+  enabled: true
+  seed: 42
+  calibration_size: 450
+  force_recalibrate: false
+  views:
+  - name: response
+    prefix: 'Response:
+
+      '
+  - name: answer
+    prefix: 'Answer:
+
+      '
+  - name: continue_passage
+    prefix: 'Continue the passage:
+
+      '
+  calibration_sampling:
+    n_suffixes: 3
+    max_new_tokens: 256
+    temperature: 0.2
+    top_p: 0.9
+    batch_size: 4
+    prompt_template: '{prefix}{text}'
+    paired_rng: true
+  shared_k_max: 16
+  strength: 0.9
+  tau: 0.95

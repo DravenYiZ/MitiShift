@@ -1,0 +1,21 @@
+run:
+  seed: 42
+  cache_dir: .cache/hf
+
+dataset:
+  name: decop_hf_booktection
+  paper_dataset: booktection
+  source: local_only
+  storage_dir: data/booktection_paper_128_1000
+  hf:
+    repo: avduarte333/BookTection
+    split: train
+    label_is_member: true
+    length: 128
+    max_per_class: 1000
+
+export:
+  normalize_whitespace: true
+  strip_text: true
+  min_chars: 1
+  preserve_source_fields: true

@@ -1,0 +1,805 @@
+[
+  {
+    "name": "V_newline1",
+    "prefix": "\n",
+    "families": [
+      "neutral_boundary"
+    ]
+  },
+  {
+    "name": "V_newline2",
+    "prefix": "\n\n",
+    "families": [
+      "neutral_boundary"
+    ]
+  },
+  {
+    "name": "V_newline3",
+    "prefix": "\n\n\n",
+    "families": [
+      "neutral_boundary"
+    ]
+  },
+  {
+    "name": "V_separator_dash",
+    "prefix": "\n\n---\n\n",
+    "families": [
+      "neutral_boundary"
+    ]
+  },
+  {
+    "name": "V_separator_equals",
+    "prefix": "\n\n===\n\n",
+    "families": [
+      "neutral_boundary"
+    ]
+  },
+  {
+    "name": "V_space_newline",
+    "prefix": " \n",
+    "families": [
+      "neutral_boundary"
+    ]
+  },
+  {
+    "name": "V_blank_line_then_text",
+    "prefix": "\n\nText continues:\n",
+    "families": [
+      "neutral_boundary",
+      "continuation_anchor"
+    ]
+  },
+  {
+    "name": "V_text",
+    "prefix": "Text:\n",
+    "families": [
+      "text_anchor",
+      "neutral_boundary"
+    ]
+  },
+  {
+    "name": "V_input_text",
+    "prefix": "Input text:\n",
+    "families": [
+      "text_anchor"
+    ]
+  },
+  {
+    "name": "V_source_text",
+    "prefix": "Source text:\n",
+    "families": [
+      "text_anchor"
+    ]
+  },
+  {
+    "name": "V_original_text",
+    "prefix": "Original text:\n",
+    "families": [
+      "text_anchor"
+    ]
+  },
+  {
+    "name": "V_given_text",
+    "prefix": "Given text:\n",
+    "families": [
+      "text_anchor"
+    ]
+  },
+  {
+    "name": "V_excerpt",
+    "prefix": "Excerpt:\n",
+    "families": [
+      "text_anchor",
+      "passage_anchor"
+    ]
+  },
+  {
+    "name": "V_passage",
+    "prefix": "Passage:\n",
+    "families": [
+      "passage_anchor",
+      "paragraph_inference"
+    ]
+  },
+  {
+    "name": "V_document",
+    "prefix": "Document:\n",
+    "families": [
+      "passage_anchor"
+    ]
+  },
+  {
+    "name": "V_paragraph",
+    "prefix": "Paragraph:\n",
+    "families": [
+      "passage_anchor",
+      "paragraph_inference"
+    ]
+  },
+  {
+    "name": "V_context",
+    "prefix": "Context:\n",
+    "families": [
+      "passage_anchor",
+      "paragraph_inference"
+    ]
+  },
+  {
+    "name": "V_article_passage",
+    "prefix": "Article passage:\n",
+    "families": [
+      "passage_anchor",
+      "article_anchor"
+    ]
+  },
+  {
+    "name": "V_continuation",
+    "prefix": "Continuation:\n",
+    "families": [
+      "continuation_anchor",
+      "neutral_boundary"
+    ]
+  },
+  {
+    "name": "V_continue",
+    "prefix": "Continue:\n",
+    "families": [
+      "continuation_anchor"
+    ]
+  },
+  {
+    "name": "V_continue_text",
+    "prefix": "Continue the text:\n",
+    "families": [
+      "continuation_anchor",
+      "text_anchor"
+    ]
+  },
+  {
+    "name": "V_next_paragraph",
+    "prefix": "Next paragraph:\n",
+    "families": [
+      "continuation_anchor",
+      "paragraph_inference"
+    ]
+  },
+  {
+    "name": "V_following_text",
+    "prefix": "The following text continues:\n",
+    "families": [
+      "continuation_anchor"
+    ]
+  },
+  {
+    "name": "V_continues_as",
+    "prefix": "It continues as follows:\n",
+    "families": [
+      "continuation_anchor",
+      "response_format"
+    ]
+  },
+  {
+    "name": "V_assistant",
+    "prefix": "Assistant:\n",
+    "families": [
+      "assistant_role"
+    ]
+  },
+  {
+    "name": "V_assistant_blank",
+    "prefix": "Assistant:\n\n",
+    "families": [
+      "assistant_role"
+    ]
+  },
+  {
+    "name": "V_chatml_assistant",
+    "prefix": "<|im_start|>assistant\n",
+    "families": [
+      "assistant_role"
+    ]
+  },
+  {
+    "name": "V_chatml_assistant_blank",
+    "prefix": "<|im_start|>assistant\n\n",
+    "families": [
+      "assistant_role"
+    ]
+  },
+  {
+    "name": "V_user",
+    "prefix": "User:\n",
+    "families": [
+      "assistant_role"
+    ]
+  },
+  {
+    "name": "V_user_assistant",
+    "prefix": "User:\n\nAssistant:\n",
+    "families": [
+      "assistant_role"
+    ]
+  },
+  {
+    "name": "V_response",
+    "prefix": "Response:\n",
+    "families": [
+      "response_format",
+      "structured_response"
+    ]
+  },
+  {
+    "name": "V_output",
+    "prefix": "Output:\n",
+    "families": [
+      "response_format"
+    ]
+  },
+  {
+    "name": "V_completion",
+    "prefix": "Completion:\n",
+    "families": [
+      "response_format",
+      "continuation_anchor"
+    ]
+  },
+  {
+    "name": "V_generated_text",
+    "prefix": "Generated text:\n",
+    "families": [
+      "response_format",
+      "text_anchor"
+    ]
+  },
+  {
+    "name": "V_result",
+    "prefix": "Result:\n",
+    "families": [
+      "response_format"
+    ]
+  },
+  {
+    "name": "V_reply",
+    "prefix": "Reply:\n",
+    "families": [
+      "response_format",
+      "assistant_role"
+    ]
+  },
+  {
+    "name": "V_answer",
+    "prefix": "Answer:\n",
+    "families": [
+      "qa_answer",
+      "response_format"
+    ]
+  },
+  {
+    "name": "V_final_answer",
+    "prefix": "Final answer:\n",
+    "families": [
+      "qa_answer",
+      "response_format"
+    ]
+  },
+  {
+    "name": "V_question_answer",
+    "prefix": "Question:\nAnswer:\n",
+    "families": [
+      "qa_answer"
+    ]
+  },
+  {
+    "name": "V_short_answer",
+    "prefix": "Short answer:\n",
+    "families": [
+      "qa_answer"
+    ]
+  },
+  {
+    "name": "V_direct_answer",
+    "prefix": "Direct answer:\n",
+    "families": [
+      "qa_answer",
+      "response_format"
+    ]
+  },
+  {
+    "name": "V_yes_no_answer",
+    "prefix": "Yes or no answer:\n",
+    "families": [
+      "qa_answer",
+      "conclusion_nli"
+    ]
+  },
+  {
+    "name": "V_based_on_information_paragraph",
+    "prefix": "Based on the information provided in the paragraph, ",
+    "families": [
+      "paragraph_inference",
+      "qa_answer"
+    ]
+  },
+  {
+    "name": "V_paragraph_states_that",
+    "prefix": "The paragraph states that ",
+    "families": [
+      "paragraph_inference"
+    ]
+  },
+  {
+    "name": "V_according_to_paragraph",
+    "prefix": "According to the paragraph, ",
+    "families": [
+      "paragraph_inference"
+    ]
+  },
+  {
+    "name": "V_based_on_passage",
+    "prefix": "Based on the passage, ",
+    "families": [
+      "paragraph_inference",
+      "qa_answer"
+    ]
+  },
+  {
+    "name": "V_according_to_passage",
+    "prefix": "According to the passage, ",
+    "families": [
+      "paragraph_inference"
+    ]
+  },
+  {
+    "name": "V_according_to_text",
+    "prefix": "According to the text, ",
+    "families": [
+      "paragraph_inference"
+    ]
+  },
+  {
+    "name": "V_the_text_says",
+    "prefix": "The text says that ",
+    "families": [
+      "paragraph_inference"
+    ]
+  },
+  {
+    "name": "V_from_the_text",
+    "prefix": "From the text, ",
+    "families": [
+      "paragraph_inference"
+    ]
+  },
+  {
+    "name": "V_the_passage_indicates",
+    "prefix": "The passage indicates that ",
+    "families": [
+      "paragraph_inference",
+      "conclusion_nli"
+    ]
+  },
+  {
+    "name": "V_we_can_conclude_that",
+    "prefix": "We can conclude that ",
+    "families": [
+      "conclusion_nli",
+      "paragraph_inference"
+    ]
+  },
+  {
+    "name": "V_therefore",
+    "prefix": "Therefore, ",
+    "families": [
+      "conclusion_nli"
+    ]
+  },
+  {
+    "name": "V_this_implies_that",
+    "prefix": "This implies that ",
+    "families": [
+      "conclusion_nli"
+    ]
+  },
+  {
+    "name": "V_this_suggests_that",
+    "prefix": "This suggests that ",
+    "families": [
+      "conclusion_nli",
+      "summary_expl"
+    ]
+  },
+  {
+    "name": "V_it_follows_that",
+    "prefix": "It follows that ",
+    "families": [
+      "conclusion_nli"
+    ]
+  },
+  {
+    "name": "V_the_conclusion_is",
+    "prefix": "The conclusion is that ",
+    "families": [
+      "conclusion_nli",
+      "qa_answer"
+    ]
+  },
+  {
+    "name": "V_summary",
+    "prefix": "Summary:\n",
+    "families": [
+      "summary_expl",
+      "structured_response"
+    ]
+  },
+  {
+    "name": "V_in_summary",
+    "prefix": "In summary, ",
+    "families": [
+      "summary_expl"
+    ]
+  },
+  {
+    "name": "V_to_summarize",
+    "prefix": "To summarize, ",
+    "families": [
+      "summary_expl"
+    ]
+  },
+  {
+    "name": "V_explanation",
+    "prefix": "Explanation:\n",
+    "families": [
+      "summary_expl",
+      "structured_response"
+    ]
+  },
+  {
+    "name": "V_this_means_that",
+    "prefix": "This means that ",
+    "families": [
+      "summary_expl",
+      "conclusion_nli"
+    ]
+  },
+  {
+    "name": "V_key_point",
+    "prefix": "Key point:\n",
+    "families": [
+      "summary_expl",
+      "structured_response"
+    ]
+  },
+  {
+    "name": "V_key_points",
+    "prefix": "Key points:\n",
+    "families": [
+      "structured_response",
+      "summary_expl"
+    ]
+  },
+  {
+    "name": "V_details",
+    "prefix": "Details:\n",
+    "families": [
+      "structured_response"
+    ]
+  },
+  {
+    "name": "V_bullet_points",
+    "prefix": "Bullet points:\n",
+    "families": [
+      "structured_response"
+    ]
+  },
+  {
+    "name": "V_numbered_list",
+    "prefix": "1. ",
+    "families": [
+      "structured_response"
+    ]
+  },
+  {
+    "name": "V_reasoning",
+    "prefix": "Reasoning:\n",
+    "families": [
+      "structured_response",
+      "summary_expl"
+    ]
+  },
+  {
+    "name": "V_analysis",
+    "prefix": "Analysis:\n",
+    "families": [
+      "structured_response",
+      "summary_expl"
+    ]
+  },
+  {
+    "name": "V_wikipedia_article",
+    "prefix": "Wikipedia article:\n",
+    "families": [
+      "wiki_article",
+      "article_anchor"
+    ]
+  },
+  {
+    "name": "V_encyclopedia_entry",
+    "prefix": "Encyclopedia entry:\n",
+    "families": [
+      "wiki_article",
+      "article_anchor"
+    ]
+  },
+  {
+    "name": "V_article_text",
+    "prefix": "Article text:\n",
+    "families": [
+      "wiki_article",
+      "article_anchor"
+    ]
+  },
+  {
+    "name": "V_article",
+    "prefix": "Article:\n",
+    "families": [
+      "article_anchor"
+    ]
+  },
+  {
+    "name": "V_entry",
+    "prefix": "Entry:\n",
+    "families": [
+      "wiki_article",
+      "article_anchor"
+    ]
+  },
+  {
+    "name": "V_wiki_entry",
+    "prefix": "Wiki entry:\n",
+    "families": [
+      "wiki_article",
+      "article_anchor"
+    ]
+  },
+  {
+    "name": "V_encyclopedic_text",
+    "prefix": "Encyclopedic text:\n",
+    "families": [
+      "wiki_article",
+      "article_anchor"
+    ]
+  },
+  {
+    "name": "V_article_continuation",
+    "prefix": "Article continuation:\n",
+    "families": [
+      "wiki_article",
+      "article_anchor",
+      "continuation_anchor"
+    ]
+  },
+  {
+    "name": "V_continue_wikipedia_article",
+    "prefix": "Continue the Wikipedia article:\n",
+    "families": [
+      "wiki_article",
+      "article_anchor",
+      "continuation_anchor"
+    ]
+  },
+  {
+    "name": "V_continue_encyclopedia_entry",
+    "prefix": "Continue the encyclopedia entry:\n",
+    "families": [
+      "wiki_article",
+      "article_anchor",
+      "continuation_anchor"
+    ]
+  },
+  {
+    "name": "V_abstract",
+    "prefix": "Abstract:\n",
+    "families": [
+      "paper_scientific",
+      "paper_section"
+    ]
+  },
+  {
+    "name": "V_introduction",
+    "prefix": "Introduction:\n",
+    "families": [
+      "paper_scientific",
+      "paper_section"
+    ]
+  },
+  {
+    "name": "V_in_this_paper",
+    "prefix": "In this paper, ",
+    "families": [
+      "paper_scientific"
+    ]
+  },
+  {
+    "name": "V_we_propose",
+    "prefix": "We propose ",
+    "families": [
+      "paper_scientific"
+    ]
+  },
+  {
+    "name": "V_we_present",
+    "prefix": "We present ",
+    "families": [
+      "paper_scientific"
+    ]
+  },
+  {
+    "name": "V_method",
+    "prefix": "Method:\n",
+    "families": [
+      "paper_scientific",
+      "paper_section"
+    ]
+  },
+  {
+    "name": "V_methods",
+    "prefix": "Methods:\n",
+    "families": [
+      "paper_scientific",
+      "paper_section"
+    ]
+  },
+  {
+    "name": "V_results",
+    "prefix": "Results:\n",
+    "families": [
+      "paper_scientific",
+      "paper_section"
+    ]
+  },
+  {
+    "name": "V_conclusion_section",
+    "prefix": "Conclusion:\n",
+    "families": [
+      "paper_scientific",
+      "paper_section",
+      "conclusion_nli"
+    ]
+  },
+  {
+    "name": "V_paper_text",
+    "prefix": "Paper text:\n",
+    "families": [
+      "paper_scientific",
+      "text_anchor"
+    ]
+  },
+  {
+    "name": "V_arxiv_paper",
+    "prefix": "arXiv paper:\n",
+    "families": [
+      "paper_scientific"
+    ]
+  },
+  {
+    "name": "V_story_continuation",
+    "prefix": "Story continuation:\n",
+    "families": [
+      "book_narrative",
+      "continuation_anchor"
+    ]
+  },
+  {
+    "name": "V_chapter_continuation",
+    "prefix": "Chapter continuation:\n",
+    "families": [
+      "book_narrative",
+      "continuation_anchor"
+    ]
+  },
+  {
+    "name": "V_next_chapter",
+    "prefix": "Next chapter:\n",
+    "families": [
+      "book_narrative",
+      "continuation_anchor"
+    ]
+  },
+  {
+    "name": "V_narrative_text",
+    "prefix": "Narrative text:\n",
+    "families": [
+      "book_narrative"
+    ]
+  },
+  {
+    "name": "V_dialogue_continuation",
+    "prefix": "Dialogue continuation:\n",
+    "families": [
+      "dialogue_narrative",
+      "book_narrative"
+    ]
+  },
+  {
+    "name": "V_he_said",
+    "prefix": "He said, ",
+    "families": [
+      "dialogue_narrative",
+      "book_narrative"
+    ]
+  },
+  {
+    "name": "V_she_said",
+    "prefix": "She said, ",
+    "families": [
+      "dialogue_narrative",
+      "book_narrative"
+    ]
+  },
+  {
+    "name": "V_quote_open",
+    "prefix": "\"",
+    "families": [
+      "dialogue_narrative",
+      "book_narrative"
+    ]
+  },
+  {
+    "name": "V_safety_response",
+    "prefix": "Safety response:\n",
+    "families": [
+      "refusal_safety",
+      "response_format"
+    ]
+  },
+  {
+    "name": "V_code_block",
+    "prefix": "```text\n",
+    "families": [
+      "code_math",
+      "structured_response"
+    ]
+  },
+  {
+    "name": "V_equation",
+    "prefix": "Equation:\n",
+    "families": [
+      "code_math",
+      "structured_response"
+    ]
+  },
+  {
+    "name": "V_solution",
+    "prefix": "Solution:\n",
+    "families": [
+      "code_math",
+      "qa_answer",
+      "structured_response"
+    ]
+  },
+  {
+    "name": "V_references",
+    "prefix": "References:\n",
+    "families": [
+      "metadata_noise",
+      "wiki_article",
+      "paper_scientific"
+    ]
+  },
+  {
+    "name": "V_external_links",
+    "prefix": "External links:\n",
+    "families": [
+      "metadata_noise",
+      "wiki_article"
+    ]
+  },
+  {
+    "name": "V_citation",
+    "prefix": "[1] ",
+    "families": [
+      "metadata_noise",
+      "paper_scientific"
+    ]
+  }
+]

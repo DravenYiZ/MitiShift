@@ -1,0 +1,82 @@
+run:
+  seed: 42
+  name: veilprobe_booktection_qwen_baseline
+  artifact_root: results/runs
+  cache_dir: .cache/hf
+  device: cuda
+  max_threads: 16
+dataset:
+  name: booktection
+  source: local_only
+  storage_dir: data/booktection
+sampling:
+  n_suffixes: 3
+  max_new_tokens: 256
+  temperature: 0.2
+  top_p: 0.9
+  prompt_template: '{text}'
+  batch_size: 4
+target_llm:
+  provider: hf_causal
+  hf:
+    model_name: Qwen/Qwen2.5-7B-Instruct
+    dtype: float16
+    max_context: 2048
+    device_map: auto
+    trust_remote_code: true
+    use_fast_tokenizer: true
+proxy_lm:
+  provider: hf_causal
+  hf:
+    models:
+    - Qwen/Qwen2.5-0.5B
+    dtype: float16
+    max_context: 1024
+    trust_remote_code: true
+    use_fast_tokenizer: true
+perturbation:
+  enabled: true
+  synonym_strategy: wordnet
+  gamma: 0.1
+  min_word_len: 3
+  stopwords_lang: en
+mapper:
+  arch: bert2bert_scratch
+  tokenizer_name: bert-base-uncased
+  max_src_len: 128
+  max_tgt_len: 256
+  train_batch_size: 4
+  eval_batch_size: 4
+  num_train_epochs: 1
+  encode_batch_size: 8
+  max_suffixes: 3
+features:
+  encode_batch_size: 16
+  max_src_len: 128
+  max_tgt_len: 256
+  max_suffixes: 3
+  ttest_alpha: 0.01
+  min_critical_dims: 8
+  max_critical_dims: 64
+ground_truth:
+  total: 100
+  seed: 42
+classifier:
+  seed: 42
+  normalize: zscore_gt
+  write_predictions: true
+  hidden_dim: 512
+  prototypical:
+    episodes: 400
+    n_support: 10
+    n_query: 10
+  ib:
+    enabled: true
+    beta: 0.005
+    latent_dim: 128
+  fpr_target: 0.05
+mitishift:
+  enabled: false
+mitishift_correction:
+  enabled: false
+  tau: 0.95

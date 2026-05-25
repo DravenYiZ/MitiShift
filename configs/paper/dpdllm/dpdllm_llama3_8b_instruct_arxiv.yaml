@@ -1,0 +1,125 @@
+run:
+  seed: 42
+  name: DPDLLM_llama3_8b_instruct_arxiv
+  artifact_root: results/runs
+  cache_dir: .cache/hf
+  device: cuda:0
+  max_threads: 16
+dataset:
+  name: decop_hf_arxivtection
+  source: local_only
+  storage_dir: data/arxivtection_128_1000
+sampling:
+  n_suffixes: 3
+  max_new_tokens: 256
+  temperature: 0.2
+  top_p: 0.9
+  prompt_template: '{text}'
+  batch_size: 16
+  paired_rng: true
+  paired_rng_salt: dpdllm_v1
+target_llm:
+  provider: hf_causal
+  hf:
+    model_name: meta-llama/Llama-3.1-8B-Instruct
+    dtype: float16
+    max_context: 2048
+    device_map: auto
+    max_memory:
+      cuda:0: 22GiB
+    offload_dir: null
+    trust_remote_code: true
+    use_fast_tokenizer: true
+    enforce_no_cpu_offload: true
+    min_cuda_devices: 1
+dpdllm:
+  prefix_postscript:
+    enabled: true
+    prefix_ratio: 0.5
+    min_prefix_words: 16
+    min_postscript_words: 16
+    max_prefix_words: 128
+  reference_finetune:
+    enabled: true
+    train_field: full_text
+    output_dir: null
+    device: cuda
+    dtype: float32
+    max_length: 512
+    epochs: 15.0
+    max_steps: 0
+    batch_size: 4
+    grad_accum_steps: 4
+    lr: 5.0e-05
+    weight_decay: 0.01
+    warmup_ratio: 0.03
+    max_grad_norm: 1.0
+    force: false
+  features:
+    reference_model_name: gpt2
+    cache_dir: .cache/hf
+    device: cuda
+    dtype: float16
+    max_length: 512
+    batch_size: 8
+    include_prompt_context: true
+    include_text_stats: true
+    aggregate: mean_std_min_max
+    trust_remote_code: false
+    use_fast_tokenizer: true
+    mode: full_generated_text
+    include_overlap_features: true
+    include_probability_features: true
+ground_truth:
+  total: 100
+  seed: 42
+classifier:
+  enabled: true
+  seed: 42
+  normalize: zscore_gt
+  normalize_eps: 1e-6
+  fail_on_nan: true
+  write_predictions: true
+  hidden_dim: 512
+  lr: 0.001
+  momentum: 0.9
+  weight_decay: 0.01
+  prototypical:
+    episodes: 400
+    n_support: 10
+    n_query: 10
+  ib:
+    enabled: true
+    beta: 0.005
+    latent_dim: 128
+  fpr_target: 0.05
+mitishift_correction:
+  enabled: true
+  seed: 42
+  calibration_size: 450
+  force_recalibrate: false
+  views:
+  - name: C1_response
+    prefix: 'Response:
+
+      '
+  - name: C2_passage
+    prefix: 'Passage:
+
+      '
+  - name: C3_text
+    prefix: 'Text:
+
+      '
+  calibration_sampling:
+    n_suffixes: 3
+    max_new_tokens: 256
+    temperature: 0.2
+    top_p: 0.9
+    batch_size: 16
+    prompt_template: '{prefix}{text}'
+    paired_rng: true
+    paired_rng_salt: dpdllm_v1
+  shared_k_max: 16
+  strength: 0.9
+  tau: 0.95

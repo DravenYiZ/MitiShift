@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+*.conda
+
+# Build artifacts
+dist/
+build/
+
+# Local caches and logs
+.cache/
+wandb/
+logs/
+nohup.out
+*.log
+
+# Large or machine-local experiment outputs
+outputs/
+runs/
+results/runs/
+results/checkpoints/
+checkpoints/
+models/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Generated caches that should not be committed by default
+generated/
+raw_generated/
+*.npy
+*.npz
+*.jsonl
+*.jsonl.gz
+
+# Keep repository examples and documentation visible.
+!data/examples/*.jsonl
+!configs/examples/*.yaml
+!configs/paper/**/*.yaml
+!docs/**
+!scripts/**
